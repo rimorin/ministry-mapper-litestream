@@ -12,12 +12,13 @@ services:
         cat > /tmp/litestream.yml << EOF
         access-key-id: $${R2_ACCESS_KEY_ID}
         secret-access-key: $${R2_SECRET_ACCESS_KEY}
+        heartbeat-url: "$${HEARTBEAT_URL}"
+        heartbeat-interval: 10m
         snapshot:
           interval: 24h
           retention: $${SNAPSHOT_RETENTION}
         dbs:
           - path: /data/data.db
-            restore-if-db-not-exists: true
             replica:
               type: s3
               bucket: mm-pb-backups
@@ -25,6 +26,6 @@ services:
               endpoint: $${R2_ENDPOINT}
               region: auto
               sync-interval: $${SYNC_INTERVAL}
-              auto-recover: true
+              # Leave auto-recover off; see README.
         EOF
         exec litestream replicate -config /tmp/litestream.yml
