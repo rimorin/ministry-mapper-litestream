@@ -1,6 +1,6 @@
 services:
   litestream:
-    image: 'litestream/litestream:0.5.18'
+    image: 'litestream/litestream:0.5.20'
     user: root
     restart: unless-stopped
     # Litestream takes up to 30s to flush pending uploads on shutdown.
