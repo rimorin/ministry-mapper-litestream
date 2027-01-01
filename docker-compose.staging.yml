@@ -3,6 +3,8 @@ services:
     extends:
       file: docker-compose.base.yml
       service: litestream
+    # Trial before production, which uses the version in the base file.
+    image: 'litestream/litestream:0.5.22'
     volumes:
       - type: bind
         source: /data/staging
